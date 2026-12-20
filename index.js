@@ -9,18 +9,18 @@ import cors from "cors";
 const app = express();
 
 app.use(express.json());
-
-// CORS Configuration
 const coreOptions = {
     origin: [
         "http://localhost:5173",
-        process.env.FRONTEND_URL
-    ].filter(Boolean),
+        "https://aroma-palace-frontend.vercel.app"
+    ],
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD"],
     credentials: true
 };
 
 app.use(cors(coreOptions));
+
+
 
 // Cloudinary Configuration
 cloudinary.config({
